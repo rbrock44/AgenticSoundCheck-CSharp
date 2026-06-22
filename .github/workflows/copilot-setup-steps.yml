@@ -1,0 +1,42 @@
+name: "Copilot Setup Steps"
+
+on:
+    workflow_dispatch:
+    push:
+        paths:
+            - .github/workflows/copilot-setup-steps.yml
+    pull_request:
+        paths:
+            - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+    copilot-setup-steps:
+        runs-on: ubuntu-latest
+
+        permissions:
+            contents: read
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Set up .NET 9
+              uses: actions/setup-dotnet@v4
+              with:
+                  dotnet-version: "9.0.x"
+
+            - name: Restore NuGet packages
+              run: dotnet restore
+              working-directory: AgenticSoundCheck-CSharp
+
+            - name: Install dotnet-stryker (mutation testing)
+              run: dotnet tool install -g dotnet-stryker
+
+            - name: Install roslynator CLI (dead code detection)
+              run: dotnet tool install -g roslynator.dotnet.cli
+
+            - name: Install semgrep (security scanning)
+              run: pip install semgrep
+
+            - name: Install jscpd (duplication detection)
+              run: npm install -g jscpd

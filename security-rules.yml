@@ -1,0 +1,6 @@
+rules:
+  - id: hardcoded-credential
+    pattern-regex: (?i)(password|secret|api_key|access_key)\s*=\s*["'][^"']+["']
+    message: Hardcoded credential detected. Use environment variables or a secrets manager instead.
+    severity: ERROR
+    languages: [generic]

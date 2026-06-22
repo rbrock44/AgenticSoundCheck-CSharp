@@ -1,0 +1,12 @@
+C:\agentic-engineering\AgenticSoundCheck-CSharp\src\obj\Debug\net9.0\SoundCheck.GeneratedMSBuildEditorConfig.editorconfig
+C:\agentic-engineering\AgenticSoundCheck-CSharp\src\obj\Debug\net9.0\SoundCheck.AssemblyInfoInputs.cache
+C:\agentic-engineering\AgenticSoundCheck-CSharp\src\obj\Debug\net9.0\SoundCheck.AssemblyInfo.cs
+C:\agentic-engineering\AgenticSoundCheck-CSharp\src\bin\Debug\net9.0\SoundCheck.deps.json
+C:\agentic-engineering\AgenticSoundCheck-CSharp\src\bin\Debug\net9.0\SoundCheck.dll
+C:\agentic-engineering\AgenticSoundCheck-CSharp\src\bin\Debug\net9.0\SoundCheck.pdb
+C:\agentic-engineering\AgenticSoundCheck-CSharp\src\obj\Debug\net9.0\SoundCheck.csproj.CoreCompileInputs.cache
+C:\agentic-engineering\AgenticSoundCheck-CSharp\src\obj\Debug\net9.0\SoundCheck.sourcelink.json
+C:\agentic-engineering\AgenticSoundCheck-CSharp\src\obj\Debug\net9.0\SoundCheck.dll
+C:\agentic-engineering\AgenticSoundCheck-CSharp\src\obj\Debug\net9.0\refint\SoundCheck.dll
+C:\agentic-engineering\AgenticSoundCheck-CSharp\src\obj\Debug\net9.0\SoundCheck.pdb
+C:\agentic-engineering\AgenticSoundCheck-CSharp\src\obj\Debug\net9.0\ref\SoundCheck.dll

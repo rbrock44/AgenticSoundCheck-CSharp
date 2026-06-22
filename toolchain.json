@@ -1,0 +1,55 @@
+{
+  "dotnet_version": "net9.0",
+  "tools": {
+    "lint": {
+      "description": "Find code issues like unused imports, style violations, and potential bugs",
+      "hints": ["dotnet format", "Roslyn analyzers"],
+      "run": "dotnet format --verify-no-changes"
+    },
+    "format": {
+      "description": "Auto-fix code formatting (indentation, spacing, braces)",
+      "hints": ["dotnet format"],
+      "run": "dotnet format"
+    },
+    "test": {
+      "description": "Run unit tests",
+      "hints": ["dotnet test"],
+      "run": "dotnet test"
+    },
+    "typecheck": {
+      "description": "Verify the code compiles with no errors",
+      "hints": ["dotnet build"],
+      "run": "dotnet build"
+    },
+    "mutate": {
+      "description": "Run mutation testing and report the mutation score",
+      "hints": ["Stryker.NET", "dotnet-stryker", "run from the test project directory"],
+      "run": "cd tests && dotnet stryker"
+    },
+    "dead_code": {
+      "description": "Find production code that is never called by other production code",
+      "hints": ["Roslynator", "roslynator find-symbol --unused"],
+      "run": "roslynator find-symbol --unused src/SoundCheck.csproj"
+    },
+    "complexity": {
+      "description": "Measure cyclomatic complexity and method length. Use the roslyn-complexity tool in tools/roslyn-complexity/ — build it with dotnet build, then run it to flag methods with complexity over 10. During Sound Check, update its TargetFramework to match your dotnet_version",
+      "hints": ["roslyn-complexity", "tools/roslyn-complexity"],
+      "run": "dotnet run --project tools/roslyn-complexity -- src"
+    },
+    "arch_test": {
+      "description": "Run architecture tests that verify dependency rules (e.g. domain code must not depend on persistence). These are real tests that fail the build when architecture is violated",
+      "hints": ["NetArchTest.Rules"],
+      "run": "dotnet test --filter \"FullyQualifiedName~ArchTests\""
+    },
+    "security": {
+      "description": "Scan for security vulnerabilities like hardcoded credentials, injection risks, and unsafe data handling. Use the security-rules.yml in the project root as the semgrep config",
+      "hints": ["semgrep", "security-rules.yml"],
+      "run": "semgrep --config security-rules.yml src/"
+    },
+    "duplication": {
+      "description": "Detect copy-paste code duplication in production source files (not test files)",
+      "hints": ["jscpd"],
+      "run": "jscpd src/ --ignore \"**/obj/**,**/bin/**\""
+    }
+  }
+}
